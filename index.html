@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Flag Alphabets - P 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: #fff;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #ff416c, #ff4b2b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px rgba(255, 65, 108, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #a0a0a0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+        }
+        
+        th {
+            background-color: rgba(255, 65, 108, 0.2);
+            padding: 15px;
+            text-align: left;
+            font-size: 1.2rem;
+        }
+        
+        td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        tr:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+        
+        .word-cell {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            font-weight: 500;
+        }
+        
+        .word-cell:hover {
+            color: #ff416c;
+            transform: translateX(5px);
+        }
+        
+        .word-cell::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #ff416c, #ff4b2b);
+            transition: width 0.3s ease;
+        }
+        
+        .word-cell:hover::after {
+            width: 100%;
+        }
+        
+        .image-container {
+            width: 100px;
+            height: 100px;
+            overflow: hidden;
+            border-radius: 8px;
+            margin: 0 auto;
+        }
+        
+        .word-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 2s ease;
+            filter: hue-rotate(0deg) saturate(100%);
+        }
+        
+        .word-image:hover {
+            filter: hue-rotate(180deg) saturate(150%);
+            box-shadow: 0 0 20px 5px rgba(255, 65, 108, 0.7);
+            transform: scale(1.05);
+        }
+        
+        .voice-controls {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+            gap: 10px;
+        }
+        
+        .voice-btn {
+            padding: 10px 20px;
+            background: linear-gradient(90deg, #ff416c, #ff4b2b);
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .voice-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 65, 108, 0.4);
+        }
+        
+        .voice-btn.active {
+            background: linear-gradient(90deg, #4CAF50, #45a049);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #a0a0a0;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .image-container {
+                width: 70px;
+                height: 70px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Green Flag Alphabets</h1>
+        <p class="subtitle">P 2026 Collection</p>
+    </header>
+    
+    <div class="container">
+        <div class="voice-controls">
+            <button id="maleVoiceBtn" class="voice-btn">Lalaki Boses</button>
+            <button id="femaleVoiceBtn" class="voice-btn active">Babae Boses</button>
+        </div>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Salita</th>
+                        <th>Larawan</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td class="word-cell" data-text="Polygamy">Polygamy</td>
+                        <td>
+                            <div class="image-container">
+                                <img src="https://picsum.photos/seed/polygamy/200/200.jpg" alt="Polygamy" class="word-image">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td class="word-cell" data-text="Poliamory">Poliamory</td>
+                        <td>
+                            <div class="image-container">
+                                <img src="https://picsum.photos/seed/poliamory/200/200.jpg" alt="Poliamory" class="word-image">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td class="word-cell" data-text="Pangangabit">Pangangabit</td>
+                        <td>
+                            <div class="image-container">
+                                <img src="https://picsum.photos/seed/pangangabit/200/200.jpg" alt="Pangangabit" class="word-image">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td class="word-cell" data-text="Pakasalan ko sila">Pakasalan ko sila</td>
+                        <td>
+                            <div class="image-container">
+                                <img src="https://picsum.photos/seed/pakasalan/200/200.jpg" alt="Pakasalan ko sila" class="word-image">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td class="word-cell" data-text="Permanent">Permanent</td>
+                        <td>
+                            <div class="image-container">
+                                <img src="https://picsum.photos/seed/permanent/200/200.jpg" alt="Permanent" class="word-image">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td class="word-cell" data-text="Present vs past">Present vs past</td>
+                        <td>
+                            <div class="image-container">
+                                <img src="https://picsum.photos/seed/presentpast/200/200.jpg" alt="Present vs past" class="word-image">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td class="word-cell" data-text="Pakboy">Pakboy</td>
+                        <td>
+                            <div class="image-container">
+                                <img src="https://picsum.photos/seed/pakboy/200/200.jpg" alt="Pakboy" class="word-image">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td class="word-cell" data-text="Playboy loyal">Playboy loyal</td>
+                        <td>
+                            <div class="image-container">
+                                <img src="https://picsum.photos/seed/playboy/200/200.jpg" alt="Playboy loyal" class="word-image">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td class="word-cell" data-text="Papalitan kasi sila na ng ex ko">Papalitan kasi sila na ng ex ko</td>
+                        <td>
+                            <div class="image-container">
+                                <img src="https://picsum.photos/seed/papalitan/200/200.jpg" alt="Papalitan kasi sila na ng ex ko" class="word-image">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td class="word-cell" data-text="Pikot si third party si ex wasak sya">Pikot si third party si ex wasak sya</td>
+                        <td>
+                            <div class="image-container">
+                                <img src="https://picsum.photos/seed/pikot/200/200.jpg" alt="Pikot si third party si ex wasak sya" class="word-image">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>11</td>
+                        <td class="word-cell" data-text="Puso">Puso</td>
+                        <td>
+                            <div class="image-container">
+                                <img src="https://picsum.photos/seed/puso/200/200.jpg" alt="Puso" class="word-image">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>12</td>
+                        <td class="word-cell" data-text="Paglalabanan">Paglalabanan</td>
+                        <td>
+                            <div class="image-container">
+                                <img src="https://picsum.photos/seed/paglalabanan/200/200.jpg" alt="Paglalabanan" class="word-image">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>13</td>
+                        <td class="word-cell" data-text="Privilege">Privilege</td>
+                        <td>
+                            <div class="image-container">
+                                <img src="https://picsum.photos/seed/privilege/200/200.jpg" alt="Privilege" class="word-image">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>14</td>
+                        <td class="word-cell" data-text="Polygamy dating app">Polygamy dating app</td>
+                        <td>
+                            <div class="image-container">
+                                <img src="https://picsum.photos/seed/datingapp/200/200.jpg" alt="Polygamy dating app" class="word-image">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>15</td>
+                        <td class="word-cell" data-text="Pinapansin">Pinapansin</td>
+                        <td>
+                            <div class="image-container">
+                                <img src="https://picsum.photos/seed/pinapansin/200/200.jpg" alt="Pinapansin" class="word-image">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>16</td>
+                        <td class="word-cell" data-text="Panalo">Panalo</td>
+                        <td>
+                            <div class="image-container">
+                                <img src="https://picsum.photos/seed/panalo/200/200.jpg" alt="Panalo" class="word-image">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>17</td>
+                        <td class="word-cell" data-text="Putangina hayop si ex mahal ko si third party">Putangina hayop si ex mahal ko si third party</td>
+                        <td>
+                            <div class="image-container">
+                                <img src="https://picsum.photos/seed/thirdparty/200/200.jpg" alt="Putangina hayop si ex mahal ko si third party" class="word-image">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>18</td>
+                        <td class="word-cell" data-text="Pambabae habambuhay">Pambabae habambuhay</td>
+                        <td>
+                            <div class="image-container">
+                                <img src="https://picsum.photos/seed/pambabae/200/200.jpg" alt="Pambabae habambuhay" class="word-image">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>19</td>
+                        <td class="word-cell" data-text="Pagsabayin lahat ng mga karelasyon">Pagsabayin lahat ng mga karelasyon</td>
+                        <td>
+                            <div class="image-container">
+                                <img src="https://picsum.photos/seed/karelasyon/200/200.jpg" alt="Pagsabayin lahat ng mga karelasyon" class="word-image">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>20</td>
+                        <td class="word-cell" data-text="Pwede">Pwede</td>
+                        <td>
+                            <div class="image-container">
+                                <img src="https://picsum.photos/seed/pwede/200/200.jpg" alt="Pwede" class="word-image">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>21</td>
+                        <td class="word-cell" data-text="Palagi">Palagi</td>
+                        <td>
+                            <div class="image-container">
+                                <img src="https://picsum.photos/seed/palagi/200/200.jpg" alt="Palagi" class="word-image">
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>22</td>
+                        <td class="word-cell" data-text="Perfection">Perfection</td>
+                        <td>
+                            <div class="image-container">
+                                <img src="https://picsum.photos/seed/perfection/200/200.jpg" alt="Perfection" class="word-image">
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <footer>
+        <p>© 2026 Green Flag Alphabets - P Collection</p>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize speech synthesis
+            const synth = window.speechSynthesis;
+            let voices = [];
+            let maleVoice = null;
+            let femaleVoice = null;
+            let currentVoice = 'female';
+            
+            // Load voices
+            function loadVoices() {
+                voices = synth.getVoices();
+                
+                // Try to find Tagalog voices first
+                maleVoice = voices.find(voice => voice.lang.includes('tl') && voice.name.includes('Male')) || 
+                            voices.find(voice => voice.lang.includes('fil') && voice.name.includes('Male')) ||
+                            voices.find(voice => voice.name.includes('Male')) ||
+                            voices[0];
+                            
+                femaleVoice = voices.find(voice => voice.lang.includes('tl') && voice.name.includes('Female')) || 
+                             voices.find(voice => voice.lang.includes('fil') && voice.name.includes('Female')) ||
+                             voices.find(voice => voice.name.includes('Female')) ||
+                             voices[1] || voices[0];
+            }
+            
+            // Load voices initially and when they change
+            loadVoices();
+            if (synth.onvoiceschanged !== undefined) {
+                synth.onvoiceschanged = loadVoices;
+            }
+            
+            // Voice selection buttons
+            const maleVoiceBtn = document.getElementById('maleVoiceBtn');
+            const femaleVoiceBtn = document.getElementById('femaleVoiceBtn');
+            
+            maleVoiceBtn.addEventListener('click', function() {
+                currentVoice = 'male';
+                maleVoiceBtn.classList.add('active');
+                femaleVoiceBtn.classList.remove('active');
+            });
+            
+            femaleVoiceBtn.addEventListener('click', function() {
+                currentVoice = 'female';
+                femaleVoiceBtn.classList.add('active');
+                maleVoiceBtn.classList.remove('active');
+            });
+            
+            // Text to speech function
+            function speakText(text) {
+                // Cancel any ongoing speech
+                synth.cancel();
+                
+                // Create new utterance
+                const utterance = new SpeechSynthesisUtterance(text);
+                
+                // Set language to Tagalog if available, otherwise use default
+                utterance.lang = 'tl-PH';
+                
+                // Set voice based on current selection
+                utterance.voice = currentVoice === 'male' ? maleVoice : femaleVoice;
+                
+                // Adjust speech parameters for Tagalog
+                utterance.rate = 0.9;
+                utterance.pitch = currentVoice === 'male' ? 0.9 : 1.1;
+                utterance.volume = 0.9;
+                
+                // Speak the text
+                synth.speak(utterance);
+            }
+            
+            // Add click event to word cells
+            const wordCells = document.querySelectorAll('.word-cell');
+            wordCells.forEach(cell => {
+                cell.addEventListener('click', function() {
+                    const text = this.getAttribute('data-text');
+                    speakText(text);
+                });
+            });
+            
+            // Add hover effect to images
+            const images = document.querySelectorAll('.word-image');
+            images.forEach(img => {
+                img.addEventListener('mouseenter', function() {
+                    this.style.filter = 'hue-rotate(180deg) saturate(150%)';
+                    this.style.boxShadow = '0 0 20px 5px rgba(255, 65, 108, 0.7)';
+                });
+                
+                img.addEventListener('mouseleave', function() {
+                    this.style.filter = 'hue-rotate(0deg) saturate(100%)';
+                    this.style.boxShadow = 'none';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
